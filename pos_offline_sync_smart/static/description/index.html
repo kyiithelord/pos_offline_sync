@@ -1,0 +1,43 @@
+<section style="max-width: 980px; margin: 0 auto; font-family: Arial, sans-serif; line-height: 1.6; color: #222;">
+  <h1>Smart POS Offline Sync</h1>
+  <p><strong>Odoo 19 Community</strong> addon for reliable POS offline synchronization.</p>
+
+  <h2>Why This Module</h2>
+  <p>
+    Retail shops often face unstable internet. This module provides a structured offline sync layer with
+    recovery, buffering, conflict handling, and visibility tools for POS operators.
+  </p>
+
+  <h2>Main Features</h2>
+  <ul>
+    <li>Robust sync session lifecycle tracking</li>
+    <li>Order buffering with retry pipeline</li>
+    <li>Automatic recovery cron jobs</li>
+    <li>Inventory cache snapshot for offline use</li>
+    <li>Conflict strategy support</li>
+    <li>Monitoring dashboard + detailed sync logs</li>
+    <li>JSON-RPC APIs for integration</li>
+  </ul>
+
+  <h2>API Endpoints</h2>
+  <ul>
+    <li><code>POST /pos_offline_sync/push</code></li>
+    <li><code>POST /pos_offline_sync/pull_inventory</code></li>
+    <li><code>POST /pos_offline_sync/status</code></li>
+    <li><code>POST /pos_offline_sync/process_buffer</code></li>
+  </ul>
+
+  <h2>How It Works</h2>
+  <ol>
+    <li>POS client pushes offline orders to buffer.</li>
+    <li>Buffer processor converts staged payloads into real POS orders.</li>
+    <li>Recovery jobs retry failed conversions.</li>
+    <li>Dashboard and logs provide operational visibility.</li>
+  </ol>
+
+  <h2>Compatibility</h2>
+  <p>Tested for Odoo <strong>19 Community</strong>.</p>
+
+  <h2>License</h2>
+  <p>LGPL-3</p>
+</section>
