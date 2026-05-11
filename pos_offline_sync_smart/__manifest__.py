@@ -1,6 +1,6 @@
 {
     "name": "Smart POS Offline Sync",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Robust offline sync engine for Odoo POS",
     "description": """
 Smart POS Offline Sync Module
