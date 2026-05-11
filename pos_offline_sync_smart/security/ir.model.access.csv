@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_offline_sync_session_manager,pos.offline.sync.session manager,model_pos_offline_sync_session,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_offline_sync_log_manager,pos.offline.sync.log manager,model_pos_offline_sync_log,point_of_sale.group_pos_manager,1,0,0,0
+access_pos_offline_inventory_cache_manager,pos.offline.inventory.cache manager,model_pos_offline_inventory_cache,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_offline_order_buffer_manager,pos.offline.order.buffer manager,model_pos_offline_order_buffer,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_offline_sync_dashboard_manager,pos.offline.sync.dashboard manager,model_pos_offline_sync_dashboard,point_of_sale.group_pos_manager,1,0,1,0

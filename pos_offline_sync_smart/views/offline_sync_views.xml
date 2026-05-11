@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_config_form_offline_sync" model="ir.ui.view">
+        <field name="name">pos.config.form.offline.sync</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="inside">
+                <group string="Offline Sync">
+                    <field name="offline_sync_enabled"/>
+                    <field name="offline_sync_auto_recovery"/>
+                    <field name="offline_sync_conflict_strategy"/>
+                    <field name="offline_sync_max_retry_count"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_offline_sync_session_tree" model="ir.ui.view">
+        <field name="name">pos.offline.sync.session.tree</field>
+        <field name="model">pos.offline.sync.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="config_id"/>
+                <field name="device_uid"/>
+                <field name="state"/>
+                <field name="last_client_sequence"/>
+                <field name="last_server_sequence"/>
+                <field name="retry_count"/>
+                <field name="write_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_offline_sync_session_form" model="ir.ui.view">
+        <field name="name">pos.offline.sync.session.form</field>
+        <field name="model">pos.offline.sync.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="config_id"/>
+                            <field name="user_id"/>
+                            <field name="device_uid"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="last_client_sequence"/>
+                            <field name="last_server_sequence"/>
+                            <field name="retry_count"/>
+                            <field name="max_retry_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="last_error"/>
+                        <field name="pending_payload" widget="text"/>
+                    </group>
+                    <notebook>
+                        <page string="Logs">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="event_type"/>
+                                    <field name="reference"/>
+                                    <field name="status"/>
+                                    <field name="details"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Order Buffer">
+                            <field name="buffer_ids" readonly="1">
+                                <list>
+                                    <field name="order_uid"/>
+                                    <field name="state"/>
+                                    <field name="retry_count"/>
+                                    <field name="last_error"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pos_offline_sync_sessions" model="ir.actions.act_window">
+        <field name="name">Sync Sessions</field>
+        <field name="res_model">pos.offline.sync.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pos_offline_sync_log_tree" model="ir.ui.view">
+        <field name="name">pos.offline.sync.log.tree</field>
+        <field name="model">pos.offline.sync.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date"/>
+                <field name="config_id"/>
+                <field name="session_id"/>
+                <field name="event_type"/>
+                <field name="reference"/>
+                <field name="status"/>
+                <field name="details"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_offline_sync_logs" model="ir.actions.act_window">
+        <field name="name">Sync Logs</field>
+        <field name="res_model">pos.offline.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pos_offline_order_buffer_tree" model="ir.ui.view">
+        <field name="name">pos.offline.order.buffer.tree</field>
+        <field name="model">pos.offline.order.buffer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="config_id"/>
+                <field name="order_uid"/>
+                <field name="state"/>
+                <field name="retry_count"/>
+                <field name="last_error"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_offline_order_buffer" model="ir.actions.act_window">
+        <field name="name">Order Buffer</field>
+        <field name="res_model">pos.offline.order.buffer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pos_offline_inventory_cache_tree" model="ir.ui.view">
+        <field name="name">pos.offline.inventory.cache.tree</field>
+        <field name="model">pos.offline.inventory.cache</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="config_id"/>
+                <field name="product_id"/>
+                <field name="qty_available"/>
+                <field name="write_date_snapshot"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_offline_inventory_cache" model="ir.actions.act_window">
+        <field name="name">Inventory Cache</field>
+        <field name="res_model">pos.offline.inventory.cache</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pos_offline_sync_dashboard_form" model="ir.ui.view">
+        <field name="name">pos.offline.sync.dashboard.form</field>
+        <field name="model">pos.offline.sync.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Sync Monitoring Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <field name="session_running_count" readonly="1"/>
+                        <field name="session_failed_count" readonly="1"/>
+                        <field name="pending_buffer_count" readonly="1"/>
+                        <field name="conflict_today_count" readonly="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_open_sessions" type="object" string="Open Sessions" class="btn-primary"/>
+                        <button name="action_open_logs" type="object" string="Open Logs" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pos_offline_sync_dashboard" model="ir.actions.act_window">
+        <field name="name">Sync Dashboard</field>
+        <field name="res_model">pos.offline.sync.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

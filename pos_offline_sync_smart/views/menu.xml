@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pos_offline_sync_root"
+              name="Offline Sync"
+              parent="point_of_sale.menu_point_root"
+              sequence="90"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_offline_sync_dashboard"
+              name="Dashboard"
+              parent="menu_pos_offline_sync_root"
+              action="action_pos_offline_sync_dashboard"
+              sequence="1"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_offline_sync_sessions"
+              name="Sync Sessions"
+              parent="menu_pos_offline_sync_root"
+              action="action_pos_offline_sync_sessions"
+              sequence="2"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_offline_sync_logs"
+              name="Sync Logs"
+              parent="menu_pos_offline_sync_root"
+              action="action_pos_offline_sync_logs"
+              sequence="3"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_offline_sync_order_buffer"
+              name="Order Buffer"
+              parent="menu_pos_offline_sync_root"
+              action="action_pos_offline_order_buffer"
+              sequence="4"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <menuitem id="menu_pos_offline_sync_inventory_cache"
+              name="Inventory Cache"
+              parent="menu_pos_offline_sync_root"
+              action="action_pos_offline_inventory_cache"
+              sequence="5"
+              groups="point_of_sale.group_pos_manager"/>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_pos_offline_sync_auto_recover" model="ir.cron">
+        <field name="name">POS Offline Sync: Auto Recover</field>
+        <field name="model_id" ref="model_pos_offline_sync_session"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_auto_recover()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_pos_offline_sync_process_buffer" model="ir.cron">
+        <field name="name">POS Offline Sync: Process Buffer</field>
+        <field name="model_id" ref="model_pos_offline_order_buffer"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_process_pending_buffer()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_pos_offline_inventory_cache_refresh" model="ir.cron">
+        <field name="name">POS Offline Sync: Refresh Inventory Cache</field>
+        <field name="model_id" ref="model_pos_offline_inventory_cache"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_refresh_inventory_cache()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
